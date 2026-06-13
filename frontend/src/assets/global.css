@@ -1,0 +1,292 @@
+/* ── Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
+
+:root {
+  --orange:  #E85D04;
+  --gold:    #F9A826;
+  --dark:    #080808;
+  --s1:      #111111;
+  --s2:      #181818;
+  --border:  rgba(232,93,4,0.15);
+  --glow:    rgba(232,93,4,0.45);
+  --text-dim: rgba(255,255,255,0.45);
+}
+
+/* ── Base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--dark);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Film grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Typography ────────────────────────────────────── */
+.font-heading { font-family: 'Bebas Neue', serif; letter-spacing: 0.04em; }
+.label-caps {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--orange);
+}
+
+/* ── Keyframes ─────────────────────────────────────── */
+@keyframes glow-pulse   { 0%,100%{opacity:.55} 50%{opacity:1} }
+@keyframes pulse        { 0%,100%{opacity:1} 50%{opacity:.4} }
+@keyframes scan-down    { 0%{top:-2%} 100%{top:102%} }
+
+/* Cinematic word reveal — clip-path wipe */
+@keyframes word-reveal {
+  0%   { clip-path:inset(0 100% 0 0); opacity:0; transform:translateX(-16px); }
+  100% { clip-path:inset(0 0% 0 0);   opacity:1; transform:translateX(0); }
+}
+
+/* Card slide-up entrance */
+@keyframes card-rise {
+  from { opacity:0; transform:translateY(32px) scale(.97); }
+  to   { opacity:1; transform:translateY(0)    scale(1);   }
+}
+
+/* Shimmer sweep on buttons */
+@keyframes btn-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Glitch flicker */
+@keyframes glitch {
+  0%,89%,100% { clip-path:none; transform:none; text-shadow:none; }
+  90% { clip-path:inset(35% 0 40% 0); transform:translateX(-4px); text-shadow:2px 0 #E85D04; }
+  92% { clip-path:inset(60% 0 10% 0); transform:translateX( 4px); text-shadow:-2px 0 #00bcd4; }
+  94% { clip-path:inset(10% 0 75% 0); transform:translateX(-2px); }
+  96% { clip-path:none; transform:none; }
+}
+
+/* Stat number flash-in */
+@keyframes stat-pop {
+  0%   { opacity:0; transform:scale(.7) translateY(10px); }
+  70%  { transform:scale(1.1) translateY(-2px); }
+  100% { opacity:1; transform:scale(1) translateY(0); }
+}
+
+/* Fade up generic */
+@keyframes fade-up {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* Parallax float loop for decorative elements */
+@keyframes float-loop {
+  0%,100% { transform:translateY(0px) rotate(-9deg); }
+  50%      { transform:translateY(-14px) rotate(-9deg); }
+}
+@keyframes float-loop2 {
+  0%,100% { transform:translateY(0px) rotate(4deg); }
+  50%      { transform:translateY(-10px) rotate(4deg); }
+}
+@keyframes float-loop3 {
+  0%,100% { transform:translateY(0px) rotate(-2deg); }
+  50%      { transform:translateY(-18px) rotate(-2deg); }
+}
+
+/* ── Book cards ────────────────────────────────────── */
+.book-card {
+  background: var(--s1) !important;
+  border-color: rgba(255,255,255,0.06) !important;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform .32s cubic-bezier(.34,1.56,.64,1),
+              box-shadow .32s ease,
+              border-color .32s ease;
+}
+/* Shimmer shine on hover */
+.book-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent);
+  transition: left .5s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+.book-card:hover {
+  transform: translateY(-10px) scale(1.025);
+  box-shadow: 0 28px 60px rgba(232,93,4,.28),
+              0 0 0 1px rgba(232,93,4,.3) !important;
+  border-color: rgba(232,93,4,.3) !important;
+}
+.book-card:hover::before { left: 140%; }
+
+/* Entrance animation applied via JS */
+.book-card.card-visible {
+  animation: card-rise .55s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* ── Book cover fallback ────────────────────────────── */
+.book-cover {
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2/3;
+}
+.book-cover-title  { font-weight:700; color:#fff; font-size:.85rem; line-height:1.3; text-shadow:0 1px 8px rgba(0,0,0,.9); }
+.book-cover-author { font-size:.7rem; color:rgba(255,255,255,.7); margin-top:.2rem; }
+
+/* ── Navbar ────────────────────────────────────────── */
+.navbar-folio {
+  background: rgba(5,5,5,.95) !important;
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(232,93,4,.2) !important;
+  box-shadow: 0 2px 40px rgba(0,0,0,.8);
+}
+.navbar-folio .navbar-brand {
+  font-family: 'Bebas Neue', serif;
+  font-size: 2rem;
+  letter-spacing: .12em;
+  color: #fff !important;
+  text-shadow: 0 0 24px rgba(232,93,4,.55);
+  line-height: 1;
+  animation: glitch 8s ease-in-out infinite;
+}
+.navbar-folio .nav-link {
+  color: rgba(255,255,255,.5) !important;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  transition: color .2s, text-shadow .2s;
+  padding-bottom: 2px !important;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+}
+.navbar-folio .nav-link:hover,
+.navbar-folio .nav-link.active {
+  color: #fff !important;
+  text-shadow: 0 0 14px rgba(232,93,4,.6);
+  border-bottom-color: var(--orange);
+}
+
+/* ── Buttons ───────────────────────────────────────── */
+.btn-folio-primary {
+  background: linear-gradient(135deg, #F97316 0%, #C84B03 50%, #F97316 100%);
+  background-size: 200% auto;
+  border: 1px solid rgba(255,100,0,.5);
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  border-radius: 3px;
+  box-shadow: 0 4px 20px rgba(232,93,4,.35);
+  transition: all .22s ease;
+  animation: btn-shimmer 3s linear infinite;
+}
+.btn-folio-primary:hover {
+  color: #fff;
+  box-shadow: 0 8px 36px rgba(232,93,4,.65);
+  transform: translateY(-2px);
+  animation-play-state: paused;
+  background-position: right center;
+}
+.btn-folio-primary:active { transform:scale(.97); }
+
+.btn-folio-dark {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.85);
+  font-weight: 600;
+  border-radius: 3px;
+  transition: all .2s ease;
+}
+.btn-folio-dark:hover {
+  background: rgba(232,93,4,.15);
+  border-color: rgba(232,93,4,.45);
+  color: var(--orange);
+  box-shadow: 0 0 20px rgba(232,93,4,.2);
+}
+
+/* ── Badge ─────────────────────────────────────────── */
+.badge-folio {
+  background: rgba(232,93,4,.18);
+  border: 1px solid rgba(232,93,4,.4);
+  color: var(--gold);
+  font-size: .62rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 3px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* ── Stars ─────────────────────────────────────────── */
+.stars { color: var(--gold); font-size: .8rem; }
+
+/* ── Upload zone ───────────────────────────────────── */
+.upload-zone {
+  border: 2px dashed rgba(232,93,4,.3);
+  border-radius: 8px;
+  background: rgba(232,93,4,.04);
+  transition: all .2s;
+}
+.upload-zone.dragover, .upload-zone:hover {
+  border-color: var(--orange);
+  background: rgba(232,93,4,.08);
+  box-shadow: 0 0 30px rgba(232,93,4,.12) inset;
+}
+
+/* ── Dividers & helpers ────────────────────────────── */
+.section-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232,93,4,.5), transparent);
+}
+.bg-surface  { background: var(--s1) !important; }
+.bg-surface2 { background: var(--s2) !important; }
+.border-glow { border-color: rgba(232,93,4,.2) !important; }
+.text-orange { color: var(--orange); }
+.text-gold   { color: var(--gold); }
+.text-dim    { color: var(--text-dim); }
+.glow-text   { text-shadow: 0 0 20px rgba(249,168,38,.5), 0 0 50px rgba(249,168,38,.2); }
+.fade-up     { animation: fade-up .5s ease both; }
+
+/* ── Dark form inputs ──────────────────────────────── */
+.form-control, .form-select {
+  background: #141414 !important;
+  border-color: rgba(255,255,255,.1) !important;
+  color: #fff !important;
+  border-radius: 4px;
+}
+.form-control::placeholder { color: rgba(255,255,255,.28) !important; }
+.form-control:focus, .form-select:focus {
+  background: #1a1a1a !important;
+  border-color: rgba(232,93,4,.55) !important;
+  box-shadow: 0 0 0 3px rgba(232,93,4,.14) !important;
+  color: #fff !important;
+}
+.input-group-text {
+  background: #181818 !important;
+  border-color: rgba(255,255,255,.1) !important;
+  color: rgba(255,255,255,.45) !important;
+}
+select option { background: #1a1a1a; color: #fff; }
+
+/* ── Page transitions ──────────────────────────────── */
